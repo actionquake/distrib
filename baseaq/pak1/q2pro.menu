@@ -175,7 +175,7 @@ end
 
 begin dm_botmenu
     title "Deathmatch"
-    strings "map" nextserver $com_maplist
+    strings "map" nextserver $$com_maplist
     range "bot count" bot_playercount 0 10 1
     blank
     toggle "spawn with all weapons" allweapon
@@ -193,7 +193,7 @@ end
 
 begin team_botmenu
     title "Team Games"
-    strings "map" nextserver $com_maplist
+    strings "map" nextserver $$com_maplist
     values --status "Team Deathmatch or Round-based Teamplay" "TeamDM or Teamplay" teammode tdm teamplay
     range "bot count" bot_playercount 0 10 1
     blank
