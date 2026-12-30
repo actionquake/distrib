@@ -204,7 +204,7 @@ begin team_botmenu
     blank
     action " Additional Game Settings " pushmenu gameflags
     blank
-    action --align " Play" "forcemenuoff;set bot_enable 1; set maxclients 16;if $teammode == 1 then exec tdm_bots.cfg else exec tp_bots.cfg;set allweapon $allweapon;set allitem $allitem; map $nextserver force"
+    action --align " Play" "forcemenuoff;set bot_enable 1; set maxclients 16;if x$teammode == x1 then exec tp_bots.cfg else exec tdm_bots.cfg;set allweapon $allweapon;set allitem $allitem; map $nextserver force"
 end
 
 begin gameflags
@@ -378,15 +378,16 @@ begin mouse
     title "Mouse Setup"
     pairs "invert mouse" m_pitch "no" "0.022" "yes" "-0.022"
     field --numeric --width 8 "mouse sensitivity" sensitivity
-    toggle "auto scale zoom sensitivity" m_autosens
+    toggle --status "Slows the mouse automatically as you zoom in" "auto scale zoom sensitivity" m_autosens
     toggle "mouse filter" m_filter
     blank
+    toggle --status "Use the 2x/4x/6x values below; auto scale also applies if on" "custom zoom sensitivity" cl_zoom_autosens
     field --numeric --width 8 "2x zoom sensitivity" cl_zoom_2x
     field --numeric --width 8 "4x zoom sensitivity" cl_zoom_4x
     field --numeric --width 8 "6x zoom sensitivity" cl_zoom_6x
     blank
     action "choose crosshair" "pushmenu chsetup"
-    toggle "draw normal crosshair when zoomed in" ch_hide_while_zoomed
+    toggle "draw normal crosshair when zoomed in" ch_hide_while_zoomed ~
     blank
     range "crosshair red" ch_red 0.0 1.0
     range "crosshair green" ch_green 0.0 1.0
