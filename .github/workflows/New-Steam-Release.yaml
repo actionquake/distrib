@@ -75,6 +75,7 @@ jobs:
           unzip aqtion-${{ inputs.release_tag }}-linux-x86_64.zip -d ${{ env.LIN64_DIST_DIR }}/
           unzip aqtion-${{ inputs.release_tag }}-windows-x86_64.zip -d ${{ env.WIN64_DIST_DIR }}/
           unzip aqtion-${{ inputs.release_tag }}-mac-universal.zip -d ${{ env.MAC_DIST_DIR }}/
+          rm -f ${{ env.LIN64_DIST_DIR }}/steam_appid.txt ${{ env.WIN64_DIST_DIR }}/steam_appid.txt ${{ env.MAC_DIST_DIR }}/steam_appid.txt
 
       ## Upload to Steam
       - name: Copy VDF scripts
